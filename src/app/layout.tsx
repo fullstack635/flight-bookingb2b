@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import ProvideStore from "@/redux/ProvideStore";
 import { ThemeProvider } from "@/themes/theme-provider";
 import { ToastWrapper } from "keep-react";
-import ProvideStore from "@/redux/ProvideStore";
-import "slick-carousel/slick/slick.css";
+import type { Metadata } from "next";
 import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
+import "./globals.css";
+import Main from "@/components/common/Main";
 
 export const metadata: Metadata = {
   title: "Trip Beyond",
@@ -25,9 +26,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main>
-            <ProvideStore>{children}</ProvideStore>
-          </main>
+          <ProvideStore>
+            <Main>{children}</Main>
+          </ProvideStore>
           <ToastWrapper
             toastOptions={{
               classNames: {

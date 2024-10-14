@@ -19,14 +19,14 @@ const PickDate = ({ date, setDate, label }: any) => {
   const year = date ? new Date(date).getFullYear() : "";
 
   return (
-    <div>
+    <div className="flex-1">
       <Label className="text-primary-500">{label}</Label>
       <Popover showArrow={false} placement="bottom-start">
         <PopoverAction asChild>
           <Button
             color="secondary"
             size="lg"
-            className="flex items-center justify-start gap-3 text-secondary-main border-none dark:hover:text-secondary-main dark:text-secondary-main dark:hover:bg-white overflow-hidden py-1 hover:text-secondary-main bg-white  rounded-md text-left text-sm w-full h-[60px] font-normal"
+            className="flex items-center justify-start gap-3 text-secondary-main border-none overflow-hidden py-1 hover:text-secondary-main bg-white  rounded-md text-left text-sm w-full h-[60px] font-normal border border-secondary-main"
             variant="outline"
           >
             <div className="min-w-[40px] max-w-[40px]">

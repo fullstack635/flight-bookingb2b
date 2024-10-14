@@ -9,6 +9,7 @@ import GroupRequest from "./GroupRequest/GroupRequest";
 import Holiday from "./Holiday/Holiday";
 import Hotels from "./Hotels/Hotels";
 import Visa from "./Visa/Visa";
+import { cn } from "keep-react/utils";
 
 type MenuItem = {
   label: string;
@@ -24,20 +25,30 @@ const tabs: MenuItem[] = [
   { label: "Group Request", value: "group-request", icon: <FaUserGroup /> },
 ];
 
-const Search: React.FC = () => {
+interface PropTypes{
+  hasBanner?:boolean;
+  tabTextColor?:boolean;
+}
+
+
+const Search: React.FC<PropTypes> = ({hasBanner,tabTextColor=false}) => {
   return (
-    <div className="flex flex-col items-center justify-center seBanner p-10">
+    <section className={cn("flex flex-col items-center justify-center p-1 lg:p-10",{
+      "seBanner":hasBanner
+    })}>
       <Tabs defaultActive="flights" className="mx-auto w-full">
         <TabList className="flex items-center justify-center">
           {tabs.map((tab) => (
-            <TabItem value={tab.value} key={nanoid()} className="text-white">
+            <TabItem value={tab.value} key={nanoid()} className={cn("text-white",{
+              "text-black":tabTextColor
+            })}>
               {tab.icon}
               {tab.label}
             </TabItem>
           ))}
         </TabList>
 
-        <div className="bg-white dark:bg-secondary-main m-5 p-7 rounded-3xl">
+        <div className="bg-white shadow-xLarge m-5 p-7 rounded-sm lg:rounded-3xl">
           <TabContent value="flights">
             <Flight />
           </TabContent>
@@ -59,7 +70,7 @@ const Search: React.FC = () => {
           </TabContent>
         </div>
       </Tabs>
-    </div>
+    </section>
   );
 };
 

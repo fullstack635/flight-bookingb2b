@@ -4,7 +4,6 @@ import { cn } from "keep-react/utils";
 import Notifications from "./Notifications";
 import Profile from "./Profile";
 import Search from "./Search";
-import ThemeSwitcher from "@/themes/ThemeSwitcher";
 
 const Header = ({ className }: any) => {
   return (
@@ -15,7 +14,7 @@ const Header = ({ className }: any) => {
       )}
     >
       <Search />
-      <ThemeSwitcher />
+
       <Notifications />
 
       <Profile />

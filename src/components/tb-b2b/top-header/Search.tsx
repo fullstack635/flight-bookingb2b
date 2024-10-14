@@ -5,12 +5,12 @@ import { useState } from "react";
 
 const Search = () => {
   const [search, setSearch] = useState("");
-  console.log('search', search)
   return (
     <fieldset className="relative max-w-md mr-auto">
       <KeepInput
         placeholder="Search anything..."
         className="border ps-10"
+        value={search}
         onChange={(data) => setSearch(data)}
       />
       <InputIcon>

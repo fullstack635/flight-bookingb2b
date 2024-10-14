@@ -7,13 +7,25 @@ import Logo from "../../common/Logo";
 import KeepModal from "../../keep-react/KeepModal";
 import { UserSignin } from "./UserSignin";
 import UserSignup from "./UserSignup";
+import { cn } from "keep-react/utils";
 
-const Header = () => {
+interface PropTypes{
+  hasSearch?:boolean;
+  hasBanner?:boolean;
+  tabTextColor?:boolean;
+}
+
+
+const Header:React.FC<PropTypes> = ({tabTextColor,hasBanner=true,hasSearch=true}) => {
   const router = useRouter();
   return (
-    <div className="flex flex-col seBanner gap-6">
+    <div className={cn("flex flex-col gap-6", {
+      "seBanner":hasBanner
+    })}>
       <header
-        className={`px-10 sticky left-0 top-0 z-10 w-full flex items-center gap-3 py-4`}
+        className={cn(`px-10 sticky left-0 top-0 z-10 w-full flex items-center gap-3 py-4`,{
+          "bg-secondary-main":!hasBanner
+        })}
       >
         <Logo className="mr-auto" />
 
@@ -46,13 +58,14 @@ const Header = () => {
           Agent Login
         </Button>
 
-        <div className="bg-primary-main size-8 text-secondary-main flex items-center justify-center rounded-full">
+        <button className="bg-primary-main size-8 text-secondary-main flex items-center justify-center rounded-full">
           <IconHomePage.Phone size={20} />
-        </div>
+        </button>
 
         {/* <MobileMenu /> */}
       </header>
-      <Search />
+      {hasSearch &&  <Search tabTextColor={tabTextColor}/>}
+     
     </div>
   );
 };
